@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add to Dropdown</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+
+    Unit Code
+    <input type="text" id="unitcode" name="unitcode" placeholder="Enter value">
+    <br><br>
+
+  
+    <!-- Dropdown -->
+    <select id="dropdown">
+        <option value="">-- Select --</option>
+        <option value="A">A - Alpha</option>
+        <option value="B">B - Beta</option>
+    </select>
+
+<script>
+    function updateDropdown() {
+        var unitCode = $("#unitcode").val().trim();
+
+        if (unitCode === "") return;
+
+        // Check duplicate
+        if ($('#dropdown option[value="' + unitCode + '"]').length > 0) {
+            return;
+        }
+
+        // Append new option
+       
+
+        // 🔥 Remove old options if more than 2 (excluding default)
+        var options = $("#dropdown option:not(:first)"); // ignore "-- Select --"
+
+        if (options.length > 2) {
+            options.last().remove(); // remove oldest
+        }
+		 $("#dropdown").append(
+            $("<option>").val(unitCode).text(unitCode)
+        );
+    }
+
+    $("#unitcode").on("change", function () {
+        updateDropdown();
+    });
+</script>
+
+</body>
+</html>
